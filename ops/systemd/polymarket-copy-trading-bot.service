@@ -1,0 +1,31 @@
+[Unit]
+Description=Polymarket Copy Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/polymarket-copy-trading-bot
+
+# Prefer EnvironmentFile so secrets never land in your repo.
+EnvironmentFile=/opt/polymarket-copy-trading-bot/.env
+Environment=NODE_ENV=production
+
+ExecStart=/usr/bin/node /opt/polymarket-copy-trading-bot/dist/index.js
+
+# Let systemd supervise restarts (recommended).
+Restart=always
+RestartSec=10
+
+# Hardening (safe defaults; adjust if needed)
+NoNewPrivileges=true
+PrivateTmp=true
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
